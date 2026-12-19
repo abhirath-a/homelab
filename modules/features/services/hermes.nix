@@ -50,6 +50,9 @@ libraries = with pkgs; [
     };
 
     services.hermes-agent = {
+      environment = {
+            HERMES_DASHBOARD_PUBLIC_URL = "https://hermes.home.abhirath.net";
+      };
       enable = true;
       addToSystemPackages = true;
       extraPackages = with pkgs; [
