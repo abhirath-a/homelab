@@ -37,6 +37,23 @@
           "vaultwarden.home.abhirath.net".extraConfig = proxy 6767;
           "dns.home.abhirath.net".extraConfig = proxy 5380;
           "stirling.home.abhirath.net".extraConfig = proxy 8081;
+          "home.abhirath.net".extraConfig = 
+          ''
+            ${tlsConfig}
+            abort
+          '';
+
+          "gtx-nix.home.abhirath.net".extraConfig = 
+          ''
+            ${tlsConfig}
+            abort
+          '';
+
+          "air.home.abhirath.net".extraConfig = 
+          ''
+            ${tlsConfig}
+            abort
+          '';
         };
     };
   };

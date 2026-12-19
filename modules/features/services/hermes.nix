@@ -96,7 +96,7 @@ chromium
           reactions = true;
         };
       };
-      cron.wrap_response = false;
+      # cron.wrap_response = false;
       environmentFiles = [
         config.sops.secrets."hermes-env".path
       ];
