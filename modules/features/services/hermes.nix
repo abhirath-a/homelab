@@ -60,10 +60,15 @@ libraries = with pkgs; [
 chromium
       ];
       container = {
-        enable = true;
+        enable = false;
         backend = "podman";
         image = "docker.io/library/ubuntu:24.04";
         hostUsers = [ "abhi" ];
+      };
+
+      backend = {
+        mode = "serve";
+        sessionTokenFile = "/var/lib/hermes-serve-token/token";
       };
 
       extraDependencyGroups = [ "messaging" ];
@@ -78,6 +83,8 @@ chromium
           text_verbosity = "low";
         };
         toolsets = [ "all" ];
+
+        dashboard.public_url = "https://hermes.home.abhirath.net";
 
         terminal = {
           backend = "local";
@@ -100,6 +107,24 @@ chromium
       environmentFiles = [
         config.sops.secrets."hermes-env".path
       ];
+    };
+    systemd.services.hermes-serve-token = {
+      description = "Provision Hermes backend session token";
+      before = [ "hermes-backend.service" ];
+      requiredBy = [ "hermes-backend.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        StateDirectory = "hermes-serve-token";
+        StateDirectoryMode = "0700";
+        RemainAfterExit = true;
+      };
+      script = ''
+        if [ ! -s /var/lib/hermes-serve-token/token ]; then
+          umask 077
+          ${pkgs.openssl}/bin/openssl rand -hex 32 > /var/lib/hermes-serve-token/token
+        fi
+        chown ${config.services.hermes-agent.user}:${config.services.hermes-agent.group} /var/lib/hermes-serve-token /var/lib/hermes-serve-token/token
+      '';
     };
   };
 }

@@ -37,6 +37,7 @@
           "vaultwarden.home.abhirath.net".extraConfig = proxy 6767;
           "dns.home.abhirath.net".extraConfig = proxy 5380;
           "stirling.home.abhirath.net".extraConfig = proxy 8081;
+          "hermes.home.abhirath.net".extraConfig = proxy config.services.hermes-agent.backend.port;
           "home.abhirath.net".extraConfig = 
           ''
             ${tlsConfig}
